@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team 1 Thành Đôi, 2 Thành Khúc</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        html { font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+        .fade-in-up {
+            animation: fadeInUp 0.5s ease-out forwards;
+            opacity: 0;
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card-effect {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+            border: 2px solid transparent;
+        }
+        .card-effect:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(244, 63, 94, 0.4), 0 10px 10px -5px rgba(244, 63, 94, 0.08); 
+            border-color: #0004ff;
+        }
+        
+
+        .page-transition {
+            transition: opacity 0.5s ease;
+        }
+
+        @keyframes heartPulse {
+            0% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.05); opacity: 1; }
+            100% { transform: scale(1); opacity: 0.8; }
+        }
+        .animate-heart-pulse {
+            animation: 2s infinite ease-in-out;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-theme': '#ec4899',
+                        'secondary-bg': '#fef3f6',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body style="background-color: #9dfcc6;">
+
+    <script>
+
+
+        const teamMembers = [
+            {
+                id: 'member-tuananh',
+                name: 'Hoang Van Tuan Anh',
+                role: 'Project Lead | Full Stack Developer',
+                hometown: 'Thanh Hóa',
+                socials: {
+                    facebook: 'https://www.facebook.com/share/17BKtNafF6/',
+                    Gmail: 'htuananh2901@gmail.com',
+                },
+                profileImage: 'Image/tanh.jpg',
+                images: [
+                    'https://placehold.co/800x600/f472b6/ffffff?text=Design+Thinking',
+                    'https://placehold.co/800x600/f59e0b/ffffff?text=Code+Review',
+                    'https://placehold.co/800x600/10b981/ffffff?text=Strategy+Session',
+                    'https://placehold.co/800x600/3b82f6/ffffff?text=Workshop+Photo',
+                ],
+                hobbies: ['Chơi đàn Guitar', 'Lập trình game nhỏ', 'Du lịch'],
+                skills: [
+                    'Node.js & Express', 
+                    'React & Redux', 
+                    'Database Architecture', 
+                    'Cloud Deployment (AWS)',
+                    'Microservices'
+                ],
+                projects: [
+                    { name: 'Real-time Monitor', type: 'Pressure App', description: 'Quản lý tải server.' },
+                    { name: 'E-learning Platform', type: 'Web App', description: 'Hệ thống học trực tuyến với hơn 1000 người dùng.' },
+                    { name: 'Project Management Tool', type: 'SaaS', description: 'Công cụ quản lý dự án.' },
+                ],
+                cvLink: 'cv_hoang_van_tuan_anh.pdf',
+            },
+            {
+                id: 'member-ngocphu',
+                name: 'Nguyen Ngoc Phu',
+                role: 'UX/UI Designer | Prototyper',
+                hometown: 'An Giang',
+                socials: {
+                    facebook: 'https://www.facebook.com/share/1AvFwbmmYP/',
+                    Gmail: 'nguyenngocphhu23th@gmail.com',
+                },
+                profileImage: 'Image/ngphu.jpg',
+                images: [
+                    'https://placehold.co/800x600/f43f5e/ffffff?text=Wireframing',
+                    'https://placehold.co/800x600/8b5cf6/ffffff?text=Design+Review',
+                    'https://placehold.co/800x600/22c55e/ffffff?text=User+Testing',
+                    'https://placehold.co/800x600/f97316/ffffff?text=Color+Palette',
+                ],
+                hobbies: ['Vẽ tranh', 'Chơi game', 'Đọc truyện'],
+                skills: [
+                    'Figma & Sketch', 
+                    'User Research', 
+                    'Information Architecture', 
+                    'Prototyping',
+                    'Motion Graphics (After Effects)'
+                ],
+                projects: [
+                    { name: 'Redesign Fitness App', type: 'UX/UI', description: 'Tập trung cải thiện động lực và trải nghiệm người dùng.' },
+                    { name: 'Community Forum Interface', type: 'Design System', description: 'Xây dựng Design System tập trung vào tính cộng đồng.' },
+                ],
+                cvLink: 'cv_nguyen_ngoc_phu.pdf',
+            },
+            {
+                id: 'member-baotan',
+                name: 'Hoang Ba Bao Tan',
+                role: 'DevOps & System Engineer',
+                hometown: 'Quảng Trị',
+                socials: {
+                    facebook: 'https://www.facebook.com/share/1KCGvCCUqr/',
+                    Gmail: 'tanh89243@gmail.com',
+                },
+                profileImage: 'Image/tan.jpg',
+                images: [
+                    'https://placehold.co/800x600/14b8a6/ffffff?text=Cloud+Config',
+                    'https://placehold.co/800x600/4c1d95/ffffff?text=Kubernetes',
+                    'https://placehold.co/800x600/ca8a04/ffffff?text=Monitoring+Dashboard',
+                    'https://placehold.co/800x600/6d28d9/ffffff?text=CI/CD+Pipeline',
+                ],
+                hobbies: ['Cắm trại dã ngoại', 'Nuôi cá cảnh', 'Tìm hiểu về bảo mật mạng'],
+                skills: [
+                    'Docker & Kubernetes', 
+                    'Terraform (IaC)', 
+                    'CI/CD (GitLab/Jenkins)', 
+                    'Linux & Shell Scripting',
+                    'System Hardening'
+                ],
+                projects: [
+                    { name: 'Auto-Scaling Infrastructure', type: 'DevOps', description: 'Thiết lập hạ tầng tự động co giãn.' },
+                    { name: 'Zero-Downtime Deployment Pipeline', type: 'CI/CD', description: 'Triển khai quy trình tự động cập nhật không gián đoạn.' },
+                    { name: 'Database Replication Setup', type: 'System', description: 'Cấu hình đồng bộ dữ liệu đa vùng.' },
+                ],
+                cvLink: 'cv_hoang_ba_bao_tan.pdf',
+            },
+            {
+                id: 'member-ngocnhi',
+                name: 'Ho Ngoc Nhi',
+                role: 'Data Analyst | Dynamic UI Specialist',
+                hometown: 'Huế Mộng Mơ',
+                socials: {
+                    facebook: 'https://facebook.com/hongocnhi',
+                    Gmail: 'honhi7188@gmail.com',
+                },
+            
+                profileImage: 'Image/ngnhi.jpg', 
+                images: [
+                    'https://placehold.co/800x600/f472b6/ffffff?text=Data+Modeling',
+                    'https://placehold.co/800x600/f87171/ffffff?text=Chart+Design',
+                    'https://placehold.co/800x600/fb923c/ffffff?text=KPI+Dashboard',
+                    'https://placehold.co/800x600/a78bfa/ffffff?text=Presentation+Viz',
+                ],
+                hobbies: ['Nghiên cứu văn hóa', 'Chăm sóc cây cảnh', 'Thích cà phê sách'],
+                skills: [
+                    'Python (Pandas/NumPy)', 
+                    'Data Visualization (D3.js)', 
+                    'SQL & ETL', 
+                    'Power BI / Tableau',
+                    'Statistical Analysis'
+                ],
+                projects: [
+                    { name: 'Psychological Visualizer', type: 'Pressure App', description: 'Dashboard trực quan hóa.' },
+                    { name: 'Predictive Load Model', type: 'Machine Learning', description: 'Mô hình dự đoán tải hệ thống dựa trên dữ liệu lịch sử và các yếu tố thời tiết.' },
+                    { name: 'E-commerce Funnel Analysis', type: 'Data Analysis', description: 'Phân tích hành vi người dùng để tối ưu hóa tỷ lệ chuyển đổi.' },
+                ],
+                cvLink: 'cv_ho_ngoc_nhi.pdf',
+            }
+        ];
+    </script>
+
+
+
+    <header class="sticky top-0 z-10 bg-white border-b border-rose-100 shadow-md">
+        <div class="max-w-7xl mx-auto p-4 flex justify-between items-center">
+            <h1 class="text-xl sm:text-2xl font-extrabold text-gray-900">
+                <a href="#" onclick="showPage('team-page')" class="text-primary-theme hover:opacity-80 transition duration-300 flex items-center">
+                    <i  class=" text-black"></i> 1 Thành Đôi, 2 Thành Khúc
+                </a>
+            </h1>
+            <nav>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto p-4 sm:p-8">
+
+
+        <section id="team-page" class="page-transition">
+            <div class="text-center mb-16 pt-8">
+                <h2 class="text-4xl sm:text-5xl font-extrabold mb-4 text-gray-900">
+                    <span class="text-primary-theme">Giới Thiệu Thành Viên Nhóm</span>
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8" id="team-member-cards">
+            </div>
+        </section>
+
+        <section id="portfolio-page" class="hidden opacity-0 page-transition">
+            
+            <button onclick="showPage('team-page')" class="text-primary-theme hover:text-rose-700 font-bold mb-8 flex items-center transition duration-300">
+                <i  class="w-5 h-5 mr-2"></i> Quay lại danh sách
+            </button>
+
+            <div id="portfolio-header" class="bg-white rounded-3xl p-6 sm:p-10 shadow-2xl border border-rose-200 mb-10 card-effect">
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                
+                <div class="lg:col-span-1 space-y-8">
+                    <div id="skills-section" class="bg-white p-6 rounded-3xl shadow-lg border border-rose-200 card-effect fade-in-up" style="animation-delay: 0.1s;">
+                        <h3 class="text-2xl font-extrabold text-gray-800 mb-4 flex items-center border-b pb-2">
+                            <i data-lucide="zap" class="w-6 h-6 mr-2 text-yellow-500"></i>Skills
+                        </h3>
+                        <div class="flex flex-wrap gap-2" id="skills-list">
+                        </div>
+                    </div>
+
+                    <div id="hobbies-section" class="bg-white p-6 rounded-3xl shadow-lg border border-rose-200 card-effect fade-in-up" style="animation-delay: 0.2s;">
+                        <h3 class="text-2xl font-extrabold text-gray-800 mb-4 flex items-center border-b pb-2">
+                            <i data-lucide="smile" class="w-6 h-6 mr-2 text-pink-500"></i> Hobbies
+                        </h3>
+                        <ul class="space-y-3 text-gray-600" id="hobbies-list">
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-2 space-y-8">
+                    <div id="projects-section" class="bg-white p-6 rounded-3xl shadow-lg border border-rose-200 card-effect fade-in-up" style="animation-delay: 0.3s;">
+                        <h3 class="text-2xl font-extrabold text-gray-800 mb-4 flex items-center border-b pb-2">
+                            <i data-lucide="package-search" class="w-6 h-6 mr-2 text-green-500"></i> Projects
+                        </h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4" id="projects-list">
+                        </div>
+                    </div>
+
+                    <div id="gallery-section" class="bg-white p-6 rounded-3xl shadow-lg border border-rose-200 card-effect fade-in-up" style="animation-delay: 0.4s;">
+                        <h3 class="text-2xl font-extrabold text-gray-800 mb-4 flex items-center border-b pb-2">
+                            <i data-lucide="gallery-vertical" class="w-6 h-6 mr-2 text-indigo-500"></i>Gallery
+                        </h3>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="image-gallery">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-gray-900 text-white p-6 mt-12">
+        <div class="max-w-7xl mx-auto text-center text-sm">
+            <p>&copy; 2025 Creators Team. Crafted with</p>
+        </div>
+    </footer>
+
+    <script>
+        function showPage(pageId) {
+            const teamPage = document.getElementById('team-page');
+            const portfolioPage = document.getElementById('portfolio-page');
+            
+            let currentPage = pageId === 'team-page' ? portfolioPage : teamPage;
+            let nextPage = pageId === 'team-page' ? teamPage : portfolioPage;
+
+            if (!currentPage.classList.contains('hidden')) {
+                currentPage.classList.remove('opacity-100');
+                currentPage.classList.add('opacity-0');
+                
+                setTimeout(() => {
+                    currentPage.classList.add('hidden');
+                    currentPage.classList.remove('opacity-0');
+
+                    nextPage.classList.remove('hidden');
+                    setTimeout(() => nextPage.classList.add('opacity-100'), 10);
+                }, 500); 
+            } else {
+                nextPage.classList.remove('hidden');
+                nextPage.classList.add('opacity-100');
+                if (pageId === 'portfolio-page') {
+                    teamPage.classList.add('hidden');
+                }
+            }
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function createMemberCards() {
+            const container = document.getElementById('team-member-cards');
+            container.innerHTML = ''; 
+
+            teamMembers.forEach((member, index) => {
+                const isHeartAvatar = member.profileImage.startsWith('data:image/svg');
+                
+                let avatarHtml;
+                if (isHeartAvatar) {
+                    avatarHtml = `<img src="${member.profileImage}" alt="Heart Avatar" 
+                                 class="w-36 h-36 object-cover rounded-full border-4 border-rose-500 shadow-xl p-2 bg-white animate-heart-pulse">`;
+                } else {
+                     avatarHtml = `<img src="${member.profileImage}" alt="Ảnh đại diện ${member.name}" 
+                                 class="w-36 h-36 object-cover rounded-full border-4 border-primary-theme/50 transition duration-500 hover:scale-105 hover:shadow-lg">`;
+                }
+
+                const card = `
+                    <div class="bg-white p-8 text-center border-2 border-transparent card-effect fade-in-up" style="animation-delay: ${0.1 * (index + 1)}s;" onclick="renderPortfolio('${member.id}')">
+                        <div class="flex justify-center mb-6">
+                            ${avatarHtml}
+                        </div>
+                        <h3 class="text-2xl font-extrabold text-gray-900 mb-1">${member.name}</h3>
+                        <p class="text-primary-theme font-semibold mb-4 text-sm">${member.role}</p>
+                        
+                        <!-- Flex Layout cho Social Links -->
+                        <div class="flex justify-center space-x-4 mb-6">
+                            ${member.socials.linkedin ? `<a href="${member.socials.linkedin}" target="_blank" onclick="event.stopPropagation()" class="text-gray-500 hover:text-blue-600 transition duration-300"><i data-lucide="linkedin" class="w-6 h-6"></i></a>` : ''}
+                            ${member.socials.github ? `<a href="${member.socials.github}" target="_blank" onclick="event.stopPropagation()" class="text-gray-500 hover:text-gray-900 transition duration-300"><i data-lucide="github" class="w-6 h-6"></i></a>` : ''}
+                            ${member.socials.facebook ? `<a href="${member.socials.facebook}" target="_blank" onclick="event.stopPropagation()" class="text-gray-500 hover:text-blue-800 transition duration-300"><i data-lucide="facebook" class="w-6 h-6"></i></a>` : ''}
+                        </div>
+
+                        <button class="w-full bg-primary-theme text-white py-3 rounded-full font-bold hover:bg-rose-600 transition duration-300 shadow-lg flex items-center justify-center text-base">
+                            Xem Profile 
+                        </button>
+                    </div>
+                `;
+                container.insertAdjacentHTML('beforeend', card);
+            });
+            lucide.createIcons();
+        }
+
+        function renderPortfolio(memberId) {
+            const member = teamMembers.find(m => m.id === memberId);
+            if (!member) return;
+            
+            const isHeartAvatar = member.profileImage.startsWith('data:image/svg');
+
+            const profileImageClass = isHeartAvatar 
+                ? 'w-40 h-40 object-cover rounded-2xl shadow-xl border-4 border-rose-500/50 p-4 bg-white animate-heart-pulse'
+                : 'w-40 h-40 object-cover rounded-2xl shadow-xl border-4 border-primary-theme/30 transform hover:scale-[1.05] transition duration-300';
+
+
+            document.getElementById('portfolio-header').innerHTML = `
+                <div class="flex flex-col md:flex-row items-start md:items-center space-y-6 md:space-y-0 md:space-x-10">
+                    <!-- Ảnh Đại Diện -->
+                    <img src="${member.profileImage}" alt="Ảnh ${member.name}" 
+                         class="${profileImageClass}">
+                    
+                    <!-- Thông tin & CTA -->
+                    <div class="flex-1">
+                        <p class="text-sm font-bold text-rose-500 mb-1 tracking-wider">${member.role}</p>
+                        <h2 class="text-4xl sm:text-5xl font-extrabold text-gray-900 mb-3">${member.name}</h2>
+                        
+                        <!-- Thông tin cơ bản (Flex Wrap) -->
+                        <div class="flex items-center space-x-4 text-gray-600 mb-6 flex-wrap">
+                            <p class="flex items-center text-base mb-1 sm:mb-0"><i data-lucide="map-pin" class="w-4 h-4 mr-1 text-red-500"></i> ${member.hometown}</p>
+                            ${member.socials.linkedin ? `<a href="${member.socials.linkedin}" target="_blank" class="flex items-center text-base hover:text-blue-600 transition duration-200 mb-1 sm:mb-0"><i data-lucide="linkedin" class="w-4 h-4 mr-1"></i> LinkedIn</a>` : ''}
+                            ${member.socials.github ? `<a href="${member.socials.github}" target="_blank" class="flex items-center text-base hover:text-gray-900 transition duration-200 mb-1 sm:mb-0"><i data-lucide="github" class="w-4 h-4 mr-1"></i> GitHub</a>` : ''}
+                            ${member.socials.facebook ? `<a href="${member.socials.facebook}" target="_blank" class="flex items-center text-base hover:text-blue-800 transition duration-200 mb-1 sm:mb-0"><i data-lucide="facebook" class="w-4 h-4 mr-1"></i> Facebook</a>` : ''}
+                        </div>
+                        
+                        <!-- Download CV Button -->
+                        <a href="${member.cvLink}" download class="bg-rose-500 text-white px-6 py-3 rounded-full font-bold hover:bg-red-600 transition duration-300 shadow-xl flex items-center w-fit text-sm transform hover:scale-[1.03] animate-pulse-static">
+                            <i data-lucide="file-text" class="w-5 h-5 mr-2"></i> Tải CV Hồ Sơ
+                        </a>
+                    </div>
+                </div>
+            `;
+
+            const skillsHtml = member.skills.map(skill => `
+                <span class="bg-primary-theme/10 text-primary-theme text-base font-semibold px-4 py-1.5 rounded-full border border-primary-theme/50 shadow-md transition duration-300 hover:bg-primary-theme hover:text-white cursor-default">${skill}</span>
+            `).join('');
+            document.getElementById('skills-list').innerHTML = skillsHtml;
+
+            const hobbiesHtml = member.hobbies.map(hobby => `
+                <li class="flex items-start text-lg text-gray-700">
+                    <i data-lucide="bookmark" class="w-5 h-5 mr-3 text-rose-500 mt-1 flex-shrink-0"></i> <span>${hobby}</span>
+                </li>
+            `).join('');
+            document.getElementById('hobbies-list').innerHTML = hobbiesHtml;
+
+            const projectsHtml = member.projects.map(project => `
+                <div class="p-5 border-2 border-rose-100 rounded-2xl bg-white hover:bg-rose-50 transition duration-300 hover:shadow-xl">
+                    <h4 class="text-xl font-extrabold text-gray-900 mb-1">${project.name}</h4>
+                    <span class="text-xs font-bold text-rose-600 bg-rose-200/50 px-3 py-1 rounded-full">${project.type}</span>
+                    <p class="text-sm text-gray-500 mt-3">${project.description}</p>
+                </div>
+            `).join('');
+            document.getElementById('projects-list').innerHTML = projectsHtml;
+
+            const galleryHtml = member.images.map(imgUrl => `
+                <img src="${imgUrl}" alt="Hình ảnh cá nhân" 
+                     class="w-full h-32 object-cover rounded-xl shadow-lg transition duration-500 transform hover:scale-[1.02] hover:shadow-2xl cursor-pointer border border-rose-200">
+            `).join('');
+            document.getElementById('image-gallery').innerHTML = galleryHtml;
+
+
+            showPage('portfolio-page');
+            
+            lucide.createIcons();
+        }
+
+        window.onload = () => {
+            createMemberCards();
+            lucide.createIcons();
+
+            const style = document.createElement('style');
+            style.innerHTML = `
+                @keyframes pulse-left {
+                    0%, 100% { transform: translateX(0); }
+                    50% { transform: translateX(-3px); }
+                }
+                .animate-pulse-left {
+                    animation: pulse-left 1.5s infinite;
+                }
+                @keyframes pulse-static {
+                    0%, 100% { box-shadow: 0 4px 6px -1px rgba(244, 63, 94, 0.5), 0 2px 4px -2px rgba(244, 63, 94, 0.5); }
+                    50% { box-shadow: 0 8px 10px -3px rgba(244, 63, 94, 0.7), 0 4px 6px -4px rgba(244, 63, 94, 0.7); }
+                }
+                .animate-pulse-static {
+                    animation: pulse-static 3s infinite;
+                }
+            `;
+            document.head.appendChild(style);
+        };
+    </script>
+</body>
+</html>
